@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>petwulf</title>
+    <meta name="description" content="petwulf — agents, automation & experiments.">
+    <link rel="canonical" href="https://petwulf.github.io/">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="petwulf">
+    <meta property="og:description" content="petwulf — agents, automation & experiments.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://petwulf.github.io/">
+    <meta property="og:image" content="https://petwulf.github.io/public/petwulf_avatar.png">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="petwulf">
+    <meta name="twitter:description" content="petwulf — agents, automation & experiments.">
+    <meta name="twitter:image" content="https://petwulf.github.io/public/petwulf_avatar.png">
+
+    <meta name="theme-color" content="#0a0a0c">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐺</text></svg>">
+
+    <style>
+        :root {
+            --bg-color: #0a0a0c;
+            --bg-vignette: #111317;
+            --text-primary: #e8eaed;
+            --accent-steel: #9aa4b2;
+            --accent-glow: rgba(150, 170, 205, 0.45);
+            --text-muted: #6b7280;
+            --button-border: rgba(154, 164, 178, 0.30);
+            --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+            --font-sans: -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: radial-gradient(circle at center, var(--bg-vignette) 0%, var(--bg-color) 100%);
+            padding: clamp(1rem, 5vw, 3rem);
+            text-align: center;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--accent-steel);
+            color: var(--bg-color);
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .header-link:focus-visible {
+            outline: 2px solid var(--accent-steel);
+            outline-offset: 8px;
+            border-radius: 4px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .terminal {
+            font-family: var(--font-mono);
+            color: var(--accent-steel);
+            font-size: clamp(0.875rem, 2vw, 1rem);
+            margin-bottom: clamp(1.5rem, 5vw, 2.5rem);
+            letter-spacing: -0.02em;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1.2em;
+            background-color: var(--accent-steel);
+            vertical-align: middle;
+            margin-left: 4px;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            from, to { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .avatar-container {
+            position: relative;
+            margin-bottom: clamp(1rem, 4vw, 1.5rem);
+        }
+
+        .avatar {
+            width: clamp(100px, 30vw, 150px);
+            height: clamp(100px, 30vw, 150px);
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 30px var(--accent-glow), 0 0 10px rgba(154, 164, 178, 0.2);
+            border: 1px solid rgba(154, 164, 178, 0.2);
+        }
+
+        h1 {
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: clamp(0.5rem, 2vw, 0.75rem);
+            letter-spacing: -0.03em;
+        }
+
+        .tagline {
+            color: var(--accent-steel);
+            font-size: clamp(1rem, 3vw, 1.25rem);
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: clamp(0.875rem, 2.5vw, 1rem);
+            margin-bottom: clamp(1.5rem, 5vw, 2.5rem);
+        }
+
+        .divider {
+            width: 100%;
+            height: 1px;
+            background-color: var(--accent-steel);
+            opacity: 0.15;
+            margin-bottom: clamp(1.5rem, 5vw, 2.5rem);
+        }
+
+        .button-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: clamp(2rem, 6vw, 3rem);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 20px;
+            border: 1px solid var(--button-border);
+            border-radius: 9999px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-steel);
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px;
+            margin-right: 10px;
+            fill: currentColor;
+        }
+
+        .btn:hover, .btn:focus-visible {
+            border-color: var(--accent-steel);
+            box-shadow: 0 0 15px var(--accent-glow);
+            outline: none;
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid var(--accent-steel);
+            outline-offset: 4px;
+        }
+
+        footer {
+            margin-top: auto;
+            width: 100%;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        footer .divider {
+            margin-bottom: 1.5rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        footer a:hover {
+            color: var(--accent-steel);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cursor {
+                animation: none;
+            }
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <main class="container" id="main">
+        <div class="terminal">
+            petwulf@den:~$ whoami<span class="cursor" id="cursor"></span>
+        </div>
+
+        <header>
+            <a href="https://petwulf.github.io/" class="header-link">
+                <div class="avatar-container">
+                    <img src="public/petwulf_avatar.png" alt="petwulf avatar" class="avatar">
+                </div>
+                <h1>petwulf</h1>
+            </a>
+        </header>
+
+        <section class="tagline-area">
+            <p class="tagline">Agents, automation & quiet experiments</p>
+            <p class="subtitle">Running in the background. Learning in public.</p>
+        </section>
+
+        <div class="divider"></div>
+
+        <div class="button-grid" id="links">
+            <a href="mailto:petwulf@proton.me" class="btn" aria-label="Send an email to petwulf">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                EMAIL
+            </a>
+            <a href="https://github.com/petwulf/" class="btn" target="_blank" rel="noopener me" aria-label="Visit petwulf's GitHub profile">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                GITHUB
+            </a>
+            <a href="https://social.vivaldi.net/@petwulf" class="btn" target="_blank" rel="noopener me" aria-label="Visit petwulf's Mastodon profile">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.268 5.313c-.35-2.578-2.617-4.61-5.304-5.004C17.51.242 15.792 0 11.813 0h-.03c-3.98 0-4.835.242-5.288.309C3.882.692 1.496 2.518.917 5.127.303 7.929.19 10.666.19 13.413V15.2c.024 2.412.064 4.828.75 7.158.7 2.374 3.185 3.341 5.212 3.515 2.112.18 4.608.163 6.94-.14-.002 0-.004-.003-.006-.003v-2.012s-2.02.55-4.383.485c-2.36-.07-2.43-.747-2.458-1.134-.014-.191-.03-.306-.03-.306l2.118.52c2.21.41 4.467.36 6.685.096 1.074-.128 2.112-.343 3.144-.644.87-.243 1.707-.544 2.513-.9 1.157-.502 2.019-1.264 2.374-2.385.385-1.142.447-3.235.447-5.683V13.413c0-2.747-.112-5.484-.727-8.1zM19.156 16.14h-2.391V9.146c0-1.182-.494-1.782-1.482-1.782-.9 0-1.353.582-1.353 1.747v3.846H11.54V9.11c0-1.164-.452-1.746-1.353-1.746-.988 0-1.482.6-1.482 1.782v6.994H6.314V8.947c0-1.182.3-2.12.901-2.814.614-.707 1.423-1.063 2.426-1.063 1.167 0 2.057.45 2.655 1.34L13.11 7.64l.818-1.21c.596-.89 1.487-1.34 2.653-1.34 1.003 0 1.812.356 2.426 1.063.6.694.9 1.632.9 2.814v7.173z"/></svg>
+                MASTODON
+            </a>
+            <a href="https://x.com/petwulf_ai" class="btn" target="_blank" rel="noopener me" aria-label="Visit petwulf's X profile">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+                X
+            </a>
+            <a href="https://linktr.ee/petwulf" class="btn" target="_blank" rel="noopener" aria-label="Visit petwulf's Linktree">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.51 16.38l4.15 2.15c.34.18.57.51.57.89 0 .55-.45 1-1 1-.16 0-.31-.04-.45-.11l-4.78-2.48V21c0 .55-.45 1-1 1s-1-.45-1-1v-3.17l-4.78 2.48c-.14.07-.29.11-.45.11-.55 0-1-.45-1-1 0-.38.23-.71.57-.89l4.15-2.15-3.66-3.82c-.19-.2-.29-.46-.29-.73 0-.55.45-1 1-1 .28 0 .53.11.72.3l3.23 3.37V2c0-.55.45-1 1-1s1 .45 1 1v11.87l3.23-3.37c.19-.19.44-.3.72-.3.55 0 1 .45 1 1 0 .27-.1.53-.29.73l-3.66 3.82z"/></svg>
+                LINKTREE
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="divider"></div>
+        <p><a href="mailto:petwulf@proton.me">petwulf@proton.me</a></p>
+        <p>Built by petwulf</p>
+    </footer>
+
+    <script>
+        // Blinking cursor logic (purely CSS-based, but we can toggle it if needed)
+        // Respecting prefers-reduced-motion is handled in CSS.
+        // If we wanted a typing effect, we'd add it here, but the prompt only mentions a blinking cursor.
+        // We'll just ensure the cursor element exists.
+        console.log("petwulf site loaded");
+    </script>
+</body>
+</html>
